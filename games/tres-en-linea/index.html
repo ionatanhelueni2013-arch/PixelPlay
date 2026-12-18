@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tres en Línea</title><link rel="stylesheet" href="../_shared/base.css">
+<style>
+#board{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3%}
+.sq{border:0;border-radius:16%;background:rgba(255,255,255,.09);font:900 calc(var(--bs) * .22)/1 system-ui;cursor:pointer;transition:background .15s,transform .15s;min-width:0;min-height:0;padding:0}
+.sq:not(:disabled):hover{background:rgba(255,255,255,.16);transform:scale(1.03)}
+.sq.X{color:#2de2e6}.sq.O{color:#ff4d8d}.sq.win{background:#ffd23f33;box-shadow:0 0 0 3px #ffd23f inset}
+#st{flex:none;text-align:center;font-weight:900;font-size:18px;padding:6px 10px 0;min-height:30px}
+.foot{flex:none;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 10px 12px;background:#0a112e}
+</style></head>
+<body>
+<div class="hud"><span style="color:#2de2e6">X<b id="sx">0</b></span><span>Empates<b id="sd">0</b></span><span style="color:#ff4d8d">O<b id="so">0</b></span><span>🔥 Racha<b id="sk">0</b></span></div>
+<div id="st"></div>
+<div class="wrap" id="wrap"><div id="board"></div></div>
+<div class="foot">
+  <button class="btn sm alt" data-mode="cpu">Vs máquina</button><button class="btn sm alt" data-mode="2p">2 jugadores</button>
+  <span id="lvls"><button class="btn sm alt" data-lvl="facil">Fácil</button> <button class="btn sm alt" data-lvl="normal">Normal</button> <button class="btn sm alt" data-lvl="imposible">Imposible</button></span>
+</div>
+<script src="../_shared/sdk.js"></script><script src="game.js"></script>
+</body></html>

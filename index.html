@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelPlay · Minijuegos gratis en tu navegador</title>
+<meta name="description" content="PixelPlay: minijuegos gratis para jugar en el navegador, sin descargas ni registro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#/" aria-label="PixelPlay, ir al inicio">Pixel<span>Play</span></a>
+  <form class="search" id="searchForm" role="search">
+    <input id="search" type="search" placeholder="Buscar juegos…  ( / )" autocomplete="off" aria-label="Buscar juegos">
+    <span aria-hidden="true">🔍</span>
+  </form>
+  <a class="favlink" href="#/favoritos" title="Mis favoritos">♥ <b id="favCount">0</b></a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Categorías"></nav>
+  <main id="view"><noscript>PixelPlay necesita JavaScript activado para funcionar.</noscript></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="games/registry.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

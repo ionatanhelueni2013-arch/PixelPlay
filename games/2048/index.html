@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>2048</title><link rel="stylesheet" href="../_shared/base.css">
+<style>
+.wrap{touch-action:none}
+#board{position:relative;background:#1b2a63;border-radius:3%;--g:2.5%;--p:calc((100% - var(--g)) / 4);box-shadow:0 0 40px rgba(138,77,255,.3)}
+.cell,.t{position:absolute;left:calc(var(--g) + var(--c) * var(--p));top:calc(var(--g) + var(--r) * var(--p));width:calc(var(--p) - var(--g));height:calc(var(--p) - var(--g));border-radius:10%}
+.cell{background:rgba(255,255,255,.07)}
+.t{display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2);font-size:calc(var(--bs) * .085);transition:left .12s ease,top .12s ease;z-index:2}
+.t[data-l="3"]{font-size:calc(var(--bs) * .07)}.t[data-l="4"]{font-size:calc(var(--bs) * .058)}.t[data-l="5"]{font-size:calc(var(--bs) * .046)}
+.t.new{animation:appear .18s .1s backwards}.t.mrg{animation:pop .16s}
+@keyframes appear{from{transform:scale(0)}}@keyframes pop{50%{transform:scale(1.18)}}
+</style></head>
+<body>
+<div class="hud"><span>Puntos<b id="score">0</b></span><span>🏆 Récord<b id="best">0</b></span><button class="btn sm alt" id="new">Nueva partida</button></div>
+<div class="wrap" id="wrap"><div id="board"></div>
+  <div class="overlay hide" id="ov"><h2 id="ovT"></h2><p id="ovP"></p><button class="btn" id="again">Jugar otra vez</button><button class="btn alt" id="cont">Seguir jugando</button></div>
+</div>
+<script src="../_shared/sdk.js"></script><script src="game.js"></script>
+</body></html>

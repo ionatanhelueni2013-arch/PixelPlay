@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Memoria Animal</title><link rel="stylesheet" href="../_shared/base.css">
+<style>
+#board{display:grid;gap:2.2%}
+.c{position:relative;padding:0;border:0;background:none;cursor:pointer;perspective:700px;min-width:0;min-height:0}
+.c i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;font-style:normal;font-size:var(--fs,40px)}
+.c .f{background:linear-gradient(135deg,#7a5cff,#ff4d8d);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);color:rgba(255,255,255,.8)}
+.c .b{background:#fff;transform:rotateY(180deg)}
+.c.open .f{transform:rotateY(180deg)}.c.open .b{transform:rotateY(0)}
+.c.done .b{background:#c9ffdc;animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+</style></head>
+<body>
+<div class="hud"><span>Movimientos<b id="moves">0</b></span><span>Tiempo<b id="time">0s</b></span><span>Pares<b id="pairs">0</b></span></div>
+<div class="hud" style="padding-top:0"><button class="btn sm alt" data-lv="facil">Fácil</button><button class="btn sm alt" data-lv="normal">Normal</button><button class="btn sm alt" data-lv="dificil">Difícil</button><button class="btn sm" id="new">Reiniciar</button></div>
+<div class="wrap" id="wrap"><div id="board"></div>
+  <div class="overlay hide" id="ov"><h2>🎉 ¡Lo lograste!</h2><p id="ovP"></p><button class="btn" id="again">Jugar otra vez</button></div>
+</div>
+<script src="../_shared/sdk.js"></script><script src="game.js"></script>
+</body></html>
